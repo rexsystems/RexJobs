@@ -157,7 +157,7 @@ public final class ActionListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDeath(EntityDeathEvent event) {
         LivingEntity entity = event.getEntity();
         Player killer = entity.getKiller();
@@ -352,8 +352,12 @@ public final class ActionListener implements Listener {
     }
 
     private static String entityName(Entity entity) {
-        org.bukkit.NamespacedKey key = entity.getType().getKey();
-        return key == null ? entity.getType().name().toLowerCase(Locale.ROOT) : key.getKey();
+        try {
+            return entity.getType().getKey().getKey();
+        } catch (RuntimeException noKey) {
+            // Entities without a registry key (custom ones from other plugins).
+            return entity.getType().name().toLowerCase(Locale.ROOT);
+        }
     }
 
     static String posKey(Block block) {

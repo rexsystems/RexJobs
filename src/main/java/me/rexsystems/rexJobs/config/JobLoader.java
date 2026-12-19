@@ -248,17 +248,19 @@ public final class JobLoader {
                 .map(Pattern::quote).reduce((a, b) -> a + ".*" + b).orElse("") + "$");
         if (kind == Kind.ENTITY) {
             for (EntityType entity : EntityType.values()) {
-                if (entity == EntityType.UNKNOWN) {
+                String name;
+                try {
+                    name = entity.getKey().getKey();
+                } catch (RuntimeException noKey) {
                     continue;
                 }
-                String name = entity.getKey().getKey();
                 if (regex.matcher(name).matches()) {
                     out.add(name);
                 }
             }
         } else {
             for (Material material : Material.values()) {
-                if (material.isLegacy()) {
+                if (material.name().startsWith("LEGACY_")) {
                     continue;
                 }
                 if (kind == Kind.BLOCK && !material.isBlock()) {
