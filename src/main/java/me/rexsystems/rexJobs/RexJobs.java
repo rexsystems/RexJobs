@@ -36,7 +36,7 @@ import java.util.List;
 public final class RexJobs extends JavaPlugin {
 
     /** bStats plugin id. 0 until one is registered for RexJobs; metrics stay off while it is 0. */
-    private static final int BSTATS_PLUGIN_ID = 0;
+    private static final int BSTATS_PLUGIN_ID = 36147;
     private static final long SECOND = 20L;
     private static final long MINUTE = SECOND * 60L;
 
