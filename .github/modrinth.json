@@ -1,0 +1,15 @@
+{
+  "title": "RexJobs",
+  "slug": "rexjobs",
+  "summary": "Jobs for Paper, Purpur and Folia. 12 ready jobs, money and XP for everyday work, levels, perks, prestige, boosters and leaderboards. Placed blocks, generators, spawner mobs and AFK farms pay nothing.",
+  "categories": [
+    "economy",
+    "game-mechanics"
+  ],
+  "loaders": [
+    "paper",
+    "purpur",
+    "folia"
+  ],
+  "min_game_version": "1.21"
+}
