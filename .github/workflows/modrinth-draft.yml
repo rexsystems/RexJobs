@@ -114,6 +114,21 @@ jobs:
             echo "::error::AI disclosure is not on after setting it (HTTP $CODE)"; cat disclosure.json; cat disclosures.json; exit 1
           fi
 
+      - name: Set source and issue links
+        if: github.event.repository.private == false
+        run: |
+          PROJECT_ID=${{ steps.project.outputs.id }}
+          SRC="https://github.com/${{ github.repository }}"
+          jq -n --arg src "$SRC" '{source_url: $src, issues_url: ($src + "/issues")}' > links.json
+          CODE=$(curl -s -o links_result.json -w '%{http_code}' -X PATCH "$API/project/$PROJECT_ID" \
+            -H "Authorization: $MODRINTH_TOKEN" -H "User-Agent: $UA" -H "Content-Type: application/json" \
+            --data @links.json)
+          if [ "$CODE" != "204" ] && [ "$CODE" != "200" ]; then
+            echo "::error::Setting links failed (HTTP $CODE)"; cat links_result.json; exit 1
+          fi
+          curl -s -H "Authorization: $MODRINTH_TOKEN" -H "User-Agent: $UA" "$API/project/$PROJECT_ID" > check.json
+          echo "::notice::Links on Modrinth: source $(jq -r '.source_url // "none"' check.json), issues $(jq -r '.issues_url // "none"' check.json), status $(jq -r .status check.json)"
+
       - name: Upload version
         run: |
           META=.github/modrinth.json
