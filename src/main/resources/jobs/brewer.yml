@@ -1,0 +1,50 @@
+display-name: "<#e05a8a>⚗ Brewer"
+description:
+  - "<gray>Brew potions at a brewing stand."
+  - "<gray>Pays per potion for the ingredient used."
+icon: brewing_stand
+order: 10
+
+actions:
+  # Targets are the ingredient put in the top slot. Pay is per potion brewed (up to 3 at once).
+  brew:
+    nether_wart: "1 6"
+    redstone: "0.5 3"
+    glowstone_dust: "0.5 3"
+    gunpowder: "0.8 4"
+    sugar: "1 5"
+    rabbit_foot: "2 10"
+    glistering_melon_slice: "1.5 8"
+    spider_eye: "1 5"
+    fermented_spider_eye: "1.5 8"
+    magma_cream: "1.5 8"
+    blaze_powder: "1.5 8"
+    golden_carrot: "1.5 8"
+    pufferfish: "1.5 8"
+    ghast_tear: "3 15"
+    turtle_helmet: "4 20"
+    phantom_membrane: "2.5 12"
+    dragon_breath: "3 15"
+    breeze_rod: "2 10"
+    slime_block: "2 10"
+    cobweb: "1.5 8"
+    stone: "1.5 8"
+
+rewards:
+  "10":
+    money: 500
+  "25":
+    money: 2000
+  "50":
+    money: 7500
+  "100":
+    money: 30000
+  every-5:
+    money: 100
+
+perks:
+  fire-resistance:
+    type: effect
+    name: "Fire Resistance"
+    level: 50
+    effect: fire_resistance

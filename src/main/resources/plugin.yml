@@ -1,0 +1,35 @@
+name: RexJobs
+version: '${project.version}'
+main: me.rexsystems.rexJobs.RexJobs
+api-version: '1.21'
+folia-supported: true
+authors: [RexSystems]
+description: Jobs with levels, pay, boosters, perks, prestige and leaderboards
+website: https://rexsystems.me
+softdepend: [Vault, PlaceholderAPI]
+
+commands:
+  jobs:
+    description: Open the jobs menu
+    aliases: [job, rexjobs, rjobs]
+    usage: /jobs [join|leave|info|stats|top|prestige|boosters|display|admin]
+
+permissions:
+  rexjobs.use:
+    description: Use /jobs, join and leave jobs
+    default: true
+  rexjobs.stats.others:
+    description: See another player's jobs with /jobs stats <player>
+    default: true
+  rexjobs.admin:
+    description: Admin commands, boosters, migration and reload
+    default: op
+  rexjobs.bypass.cooldown:
+    description: Rejoin a job right after leaving it
+    default: op
+  rexjobs.bypass.afk:
+    description: Keep earning while AFK
+    default: false
+  rexjobs.max.unlimited:
+    description: No limit on how many jobs a player holds
+    default: false

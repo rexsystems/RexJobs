@@ -1,0 +1,57 @@
+display-name: "<#7ec850>🌾 Farmer"
+description:
+  - "<gray>Grow and harvest crops."
+  - "<gray>Crops only pay when fully grown."
+icon: golden_hoe
+order: 4
+
+actions:
+  break:
+    wheat: "0.30 2"
+    carrots: "0.30 2"
+    potatoes: "0.30 2"
+    beetroots: "0.35 2.2"
+    nether_wart: "0.35 2.5"
+    cocoa: "0.30 2"
+    melon: "0.40 2.5"
+    pumpkin: "0.50 3"
+    sugar_cane: "0.10 0.8"
+    cactus: "0.10 0.8"
+    bamboo: "0.03 0.2"
+    kelp_plant: "0.04 0.3"
+    sweet_berry_bush: "0.25 1.5"
+    torchflower_crop: "1 5"
+    pitcher_crop: "1 5"
+  harvest:
+    sweet_berry_bush: "0.20 1.5"
+    cave_vines: "0.15 1"
+    cave_vines_plant: "0.15 1"
+
+rewards:
+  "10":
+    money: 500
+  "25":
+    money: 2000
+  "50":
+    money: 7500
+  "100":
+    money: 30000
+  every-5:
+    money: 100
+
+perks:
+  green-thumb:
+    type: double-drops
+    name: "Green Thumb"
+    level: 15
+    chance: "min(25, level * 0.25)"
+  speed:
+    type: effect
+    name: "Speed I"
+    level: 30
+    effect: speed
+  saturation:
+    type: effect
+    name: "Well Fed"
+    level: 75
+    effect: saturation

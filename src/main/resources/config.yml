@@ -1,0 +1,476 @@
+#  ____              _       _
+# |  _ \ _____  __  | | ___ | |__  ___
+# | |_) / _ \ \/ /  | |/ _ \| '_ \/ __|
+# |  _ <  __/>  < |_| | (_) | |_) \__ \
+# |_| \_\___/_/\_\___/ \___/|_.__/|___/
+#
+# Jobs live in plugins/RexJobs/jobs/, one file per job. Delete a file to remove a job, copy one to add a job.
+# Text uses MiniMessage (<red>, <#ff8800>, <gradient:...>) and legacy & codes.
+# Run /jobs admin reload after editing.
+
+config-version: 1
+
+settings:
+  # How many jobs a player can hold at once. Give more with the permission rexjobs.max.<number>
+  # (the highest one wins) or rexjobs.max.unlimited.
+  max-jobs: 3
+
+  storage:
+    # sqlite (a file in the plugin folder, no setup) or mysql (also works for MariaDB).
+    # Switch with /jobs admin migrate <sqlite|mysql> to copy every player over.
+    type: sqlite
+    table-prefix: "rexjobs_"
+    mysql:
+      host: localhost
+      port: 3306
+      database: minecraft
+      username: root
+      password: ""
+      # Extra JDBC parameters. Leave empty for sensible defaults.
+      parameters: ""
+
+  # Changed players are written to storage in the background this often.
+  save-interval-minutes: 3
+
+  # Money is collected and paid in one go this often, which keeps economy plugins and chat quiet.
+  payment-interval-seconds: 3
+
+  # Default curves for every job. A job file can set its own. Variables:
+  #   xp-curve:       level, prestige          -> XP needed to go from level to level + 1
+  #   income-formula: base, level, prestige    -> money for one action
+  #   xp-formula:     base, level, prestige    -> XP for one action
+  # Operators: + - * / % ^ ( )   Functions: min max pow sqrt abs floor ceil round log ln exp
+  max-level: 100
+  xp-curve: "100 * level ^ 1.4 + 50"
+  income-formula: "base * (1 + (level - 1) * 0.02)"
+  xp-formula: "base"
+
+  # Worlds where no job pays. Each job file can add its own.
+  disabled-worlds: []
+  pay-in-creative: false
+
+  join:
+    # Ask before joining from the menu.
+    confirm: false
+    # Players must wait this long after leaving a job before joining it again. Stops hop-on/hop-off tricks.
+    rejoin-cooldown-minutes: 30
+
+  leave:
+    confirm: true
+    # Keep level and XP when leaving, so rejoining continues. false starts over at level 1.
+    keep-progress: true
+    # Share of the XP towards the next level lost on leaving (0-100). Levels are never lost.
+    xp-loss-percent: 0
+
+  prestige:
+    enabled: true
+    # Times a job can be prestiged. 0 means no limit.
+    max: 10
+    # Extra pay per prestige, as percent, for money and XP in that job.
+    money-bonus-percent: 5
+    xp-bonus-percent: 0
+    # Console commands run on prestige. {player} {job} {prestige}
+    commands: []
+    broadcast: true
+
+  caps:
+    # Most a player can earn in one hour over all jobs. 0 means no cap.
+    # Useful on new servers to stop the economy filling up too fast.
+    money-per-hour: 0
+    xp-per-hour: 0
+
+  anti-exploit:
+    # Blocks placed by players never pay when broken. Saved inside the chunk, so it survives restarts,
+    # and follows pistons. Saplings that grow into trees and crops are handled.
+    placed-blocks: true
+    # Most placed blocks remembered per chunk. Extra ones in a full chunk are not tracked.
+    max-tracked-per-chunk: 25000
+    # These crops only pay when fully grown (they are planted by players, so they are not "placed blocks").
+    full-growth-crops: [wheat, carrots, potatoes, beetroots, nether_wart, cocoa, torchflower_crop, pitcher_crop, sweet_berry_bush]
+    # Mobs from these spawn reasons pay this share (0 = nothing, 0.25 = a quarter). Saved on the mob, so it
+    # survives restarts. Names come from Bukkit's CreatureSpawnEvent.SpawnReason.
+    farm-spawn-reasons: [SPAWNER, SPAWNER_EGG, DISPENSE_EGG, TRIAL_SPAWNER, NETHER_PORTAL, BUILD_IRONGOLEM, BUILD_SNOWMAN, SLIME_SPLIT]
+    farm-mob-multiplier: 0.0
+    # Players who haven't moved or turned for this many minutes earn nothing. 0 turns it off.
+    afk-minutes: 5
+    # Blocks made by lava and water (cobblestone generators) count as placed, so they never pay.
+    generated-blocks: [cobblestone, stone, basalt, obsidian, cobbled_deepslate]
+    # Placing pays only if the block is still there this many seconds later, so place-and-break loops earn
+    # nothing. 0 pays at once.
+    place-pay-delay-seconds: 15
+    # Placing a block where one was broken in the last N seconds doesn't pay (stops break/place loops).
+    place-after-break-seconds: 60
+    # Milking the same animal pays again only after this many seconds.
+    milk-cooldown-seconds: 60
+    # Killing these doesn't pay even if a job lists them (tamed pets, mobs with a name tag).
+    ignore-tamed: true
+    ignore-named: false
+
+  boosters:
+    # add: boosters add up (+50% and +25% = +75%). highest: only the biggest counts.
+    stacking: add
+    # Permanent bonus for players with a permission. Delete or add groups freely.
+    permission-boosts:
+      vip:
+        permission: rexjobs.boost.vip
+        money: 10
+        xp: 10
+      mvp:
+        permission: rexjobs.boost.mvp
+        money: 25
+        xp: 20
+    # Announce boosters started from the admin command.
+    broadcast: true
+
+  display:
+    # actionbar, bossbar, chat or none. Players change theirs with /jobs display.
+    default: actionbar
+    bossbar:
+      # Seconds the bar stays after the last gain.
+      seconds: 4
+      color: YELLOW
+      overlay: PROGRESS
+    level-up-title: true
+    # Tell the whole server every N levels. 0 turns it off.
+    broadcast-every: 25
+    # Show "max level" instead of an XP number for jobs at the top.
+    show-max-level: true
+
+  leaderboard:
+    refresh-minutes: 5
+    size: 10
+    # In the overall leaderboard one prestige counts as this many levels.
+    prestige-weight: 100
+
+# Item names and lore lines in the menus. Tokens in {braces} are filled in.
+menus:
+  main:
+    title: "<dark_gray>Jobs"
+    rows: 6
+    filler: BLACK_STAINED_GLASS_PANE
+    # Slots for jobs, in order. A job file can pin itself with menu-slot.
+    job-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+    job:
+      name: "{display}"
+      lore:
+        - "{description}"
+        - ""
+        - "{status}"
+        - ""
+        - "{actions}"
+      # {level} {max} {xp} {needed} {percent} {bar} {prestige} {income} {boost}
+      status-joined:
+        - "<green>✔ Joined"
+        - "<gray>Level: <white>{level}<dark_gray>/{max} {prestige}"
+        - "<gray>XP: <white>{xp}<dark_gray>/{needed} <gray>({percent}%)"
+        - "{bar}"
+        - "<gray>Pay: <gold>x{income}{boost}"
+      status-available:
+        - "<yellow>Not joined"
+        - "<gray>Your level: <white>{level}"
+      status-locked:
+        - "<red>✘ Locked"
+        - "{reason}"
+      actions-joined:
+        - "<yellow>Left-click <gray>to see what pays"
+        - "<yellow>Right-click <gray>to leave"
+      actions-available:
+        - "<yellow>Left-click <gray>to join"
+        - "<yellow>Right-click <gray>to see what pays"
+      actions-locked:
+        - "<yellow>Right-click <gray>to see what pays"
+      prestige-format: "<light_purple>✦{prestige}"
+      glow-when-joined: true
+    stats:
+      slot: 4
+      material: PLAYER_HEAD
+      name: "<gold>{player}"
+      lore:
+        - "<gray>Jobs: <white>{count}<dark_gray>/{max}"
+        - "<gray>Total level: <white>{total}"
+        - "<gray>Money earned: <gold>{earned}"
+    boosters:
+      slot: 48
+      material: EXPERIENCE_BOTTLE
+      name: "<aqua>Boosters"
+      lore-empty:
+        - "<gray>No boosters right now."
+      lore-header: "<gray>Running now:"
+      # {type} {percent} {job} {time} {scope}
+      lore-line: "<dark_gray>• <aqua>+{percent}% {type} <gray>{job} <dark_gray>({time}, {scope})"
+    top:
+      slot: 49
+      material: GOLDEN_HELMET
+      name: "<gold>Leaderboards"
+      lore:
+        - "<gray>See the best players of every job."
+    display:
+      slot: 50
+      material: OAK_SIGN
+      name: "<yellow>Earnings display: <white>{mode}"
+      lore:
+        - "<gray>Click to switch between action bar,"
+        - "<gray>boss bar, chat and off."
+    close:
+      slot: 53
+      material: BARRIER
+      name: "<red>Close"
+
+  info:
+    title: "<dark_gray>{job} <dark_gray>- what pays"
+    rows: 6
+    filler: GRAY_STAINED_GLASS_PANE
+    # Slots for pay entries. Pages fill these in order.
+    entry-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+    # {action} {target} {money} {xp}  (money and XP at the viewer's level and boosts)
+    entry:
+      name: "<white>{target}"
+      lore:
+        - "<gray>{action}"
+        - "<gold>{money} <dark_gray>• <aqua>{xp} XP"
+    header:
+      slot: 4
+      name: "{display}"
+      lore:
+        - "{description}"
+        - ""
+        - "<gray>Max level: <white>{max}"
+        - "{perks}"
+        - "{rewards}"
+    # Lines for the header. {name} {level}
+    perk-line: "<dark_gray>• <light_purple>{name} <gray>at level {level}"
+    perk-line-unlocked: "<dark_gray>• <green>{name} <gray>(unlocked)"
+    reward-line: "<dark_gray>• <yellow>Level {level}<gray>: {reward}"
+    previous:
+      slot: 45
+      material: ARROW
+      name: "<yellow>Previous page"
+    back:
+      slot: 49
+      material: OAK_DOOR
+      name: "<yellow>Back"
+    next:
+      slot: 53
+      material: ARROW
+      name: "<yellow>Next page"
+
+  top:
+    title: "<dark_gray>Top {job}"
+    rows: 6
+    filler: GRAY_STAINED_GLASS_PANE
+    entry-slots: [13, 21, 23, 28, 29, 30, 31, 32, 33, 34]
+    # {rank} {player} {level} {prestige}
+    entry:
+      name: "<gold>#{rank} <white>{player}"
+      lore:
+        - "<gray>Level: <white>{level} {prestige}"
+    # Buttons to switch the job shown. "total" is the overall board.
+    selector-slots: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 50, 51, 52, 53]
+    selector:
+      name: "{display}"
+      lore:
+        - "<yellow>Click to show"
+    total:
+      slot: 4
+      material: NETHER_STAR
+      name: "<gold>Overall"
+      lore:
+        - "<gray>Levels over all jobs"
+    back:
+      slot: 49
+      material: OAK_DOOR
+      name: "<yellow>Back"
+
+  confirm:
+    title: "<dark_gray>{question}"
+    confirm:
+      slot: 11
+      material: LIME_CONCRETE
+      name: "<green>Yes"
+    cancel:
+      slot: 15
+      material: RED_CONCRETE
+      name: "<red>No"
+    info:
+      slot: 13
+
+# Vanilla sound keys, for example entity.player.levelup
+sounds:
+  join:
+    enabled: true
+    sound: entity.villager.yes
+    volume: 1.0
+    pitch: 1.0
+  leave:
+    enabled: true
+    sound: entity.villager.no
+    volume: 1.0
+    pitch: 1.0
+  level-up:
+    enabled: true
+    sound: entity.player.levelup
+    volume: 1.0
+    pitch: 1.0
+  prestige:
+    enabled: true
+    sound: ui.toast.challenge_complete
+    volume: 1.0
+    pitch: 1.0
+  click:
+    enabled: true
+    sound: ui.button.click
+    volume: 0.6
+    pitch: 1.2
+  error:
+    enabled: true
+    sound: block.note_block.bass
+    volume: 1.0
+    pitch: 0.6
+
+messages:
+  prefix: "<gray>[<gold>Jobs</gold>]</gray> "
+  help:
+    - "<gold><bold>RexJobs</bold> <gray>commands"
+    - "<yellow>/jobs <dark_gray>- <gray>open the jobs menu"
+    - "<yellow>/jobs join <job> <dark_gray>- <gray>join a job"
+    - "<yellow>/jobs leave <job> <dark_gray>- <gray>leave a job"
+    - "<yellow>/jobs info <job> <dark_gray>- <gray>see what a job pays"
+    - "<yellow>/jobs stats [player] <dark_gray>- <gray>levels and progress"
+    - "<yellow>/jobs top [job] <dark_gray>- <gray>leaderboards"
+    - "<yellow>/jobs prestige <job> <dark_gray>- <gray>start over at max level for a lasting bonus"
+    - "<yellow>/jobs boosters <dark_gray>- <gray>boosters running now"
+    - "<yellow>/jobs display <mode> <dark_gray>- <gray>actionbar, bossbar, chat or none"
+  admin-help:
+    - "<gold><bold>RexJobs</bold> <gray>admin"
+    - "<yellow>/jobs admin reload"
+    - "<yellow>/jobs admin join|leave <player> <job>"
+    - "<yellow>/jobs admin setlevel <player> <job> <level>"
+    - "<yellow>/jobs admin addxp <player> <job> <amount>"
+    - "<yellow>/jobs admin setprestige <player> <job> <prestige>"
+    - "<yellow>/jobs admin reset <player> [job]"
+    - "<yellow>/jobs admin booster give <global|player> <job|all> <money|xp|both> <percent> <time>"
+    - "<yellow>/jobs admin booster list"
+    - "<yellow>/jobs admin booster remove <id|all>"
+    - "<yellow>/jobs admin migrate <sqlite|mysql>"
+  no-permission: "<prefix><red>You can't do that."
+  players-only: "<prefix><red>Only players can do that."
+  unknown-player: "<prefix><red>No player called {player} has played here."
+  unknown-job: "<prefix><red>There is no job called {job}. <gray>Jobs: <white>{jobs}"
+  loading: "<prefix><gray>Your jobs are still loading. Try again in a second."
+  invalid-number: "<prefix><red>{value} is not a valid number."
+  reload: "<prefix><green>Reloaded with {count} jobs."
+  reload-errors: "<prefix><yellow>{count} problems in the job files. See the console for details."
+
+  joined: "<prefix><green>You joined {job}<green>! Open <white>/jobs info {id}</white> to see what pays."
+  joined-continue: "<prefix><green>You joined {job}<green> again and kept your level {level}."
+  already-joined: "<prefix><yellow>You already work as {job}<yellow>."
+  max-jobs: "<prefix><red>You already have {max} jobs. Leave one first with <white>/jobs leave <job></white>."
+  job-locked-permission: "<prefix><red>You need permission to join {job}<red>."
+  job-locked-requirement: "<prefix><red>{job} <red>needs {required} level {level} first."
+  rejoin-cooldown: "<prefix><red>You left {job}<red> recently. You can join again in {time}."
+  left: "<prefix><yellow>You left {job}<yellow>. Your level is kept if you come back."
+  left-reset: "<prefix><yellow>You left {job}<yellow>."
+  not-joined: "<prefix><red>You don't work as {job}<red>."
+  # Titles of the confirm menus.
+  confirm-join: "Join {job}<dark_gray>?"
+  confirm-leave: "Leave {job}<dark_gray>?"
+  # Shown in the locked status lore.
+  locked-permission: "<red>You need permission for this job."
+  locked-requirement: "<red>Needs {required} level {level}."
+
+  level-up: "<prefix><green>{job} <green>level <white>{level}<green>!"
+  level-up-title: "<gold>Level {level}"
+  level-up-subtitle: "{job}"
+  level-broadcast: "<prefix><white>{player} <gray>reached {job} <gray>level <white>{level}<gray>!"
+  max-level: "<prefix><gold>You reached the top of {job}<gold>!{prestige-hint}"
+  prestige-hint: " <gray>Use <white>/jobs prestige {id}</white> to prestige."
+
+  prestige-done: "<prefix><light_purple>You prestiged {job}<light_purple> to ✦{prestige}! Pay is now +{bonus}% for this job."
+  prestige-broadcast: "<prefix><white>{player} <light_purple>prestiged {job} <light_purple>to ✦{prestige}!"
+  prestige-not-max: "<prefix><red>You need {job}<red> at level {max} to prestige."
+  prestige-limit: "<prefix><red>{job} <red>is already at the highest prestige."
+  prestige-disabled: "<prefix><red>Prestige is turned off on this server."
+
+  # Earnings. {money} {xp} {job} {jobs}
+  earned-actionbar: "<gold>+{money} <dark_gray>• <aqua>+{xp} XP <dark_gray>• <gray>{jobs}"
+  earned-actionbar-xp-only: "<aqua>+{xp} XP <dark_gray>• <gray>{jobs}"
+  earned-chat: "<prefix><gold>+{money} <gray>and <aqua>+{xp} XP <gray>from {jobs}"
+  # Boss bar text. {job} {level} {xp} {needed} {percent} {money}
+  bossbar: "{job} <gray>Lv <white>{level} <dark_gray>• <aqua>{xp}/{needed} XP <dark_gray>• <gold>+{money}"
+  bossbar-max: "{job} <gray>Lv <white>{level} <gold>MAX <dark_gray>• <gold>+{money}"
+  cap-reached: "<prefix><yellow>You reached this hour's earning limit. Jobs pay again in {time}."
+  afk-warning: "<prefix><gray>You're AFK, so jobs aren't paying."
+  display-set: "<prefix><green>Earnings now show in: <white>{mode}"
+  display-modes:
+    actionbar: "action bar"
+    bossbar: "boss bar"
+    chat: "chat"
+    none: "off"
+
+  # /jobs stats
+  stats-header: "<prefix><white>{player}'s jobs <gray>({count}/{max})"
+  stats-line: "<dark_gray>- {job} <gray>level <white>{level}<dark_gray>/{max} {prestige}<gray>{bar} <gray>{percent}%"
+  stats-line-max: "<dark_gray>- {job} <gray>level <gold>{level} MAX {prestige}"
+  stats-none: "<prefix><gray>{player} has no jobs. <white>/jobs</white> to pick one."
+
+  # /jobs top
+  top-header: "<prefix><white>Top {job}"
+  top-line: "<gold>#{rank} <white>{player} <gray>level {level} {prestige}"
+  top-empty: "<prefix><gray>Nobody is on this leaderboard yet."
+  top-total-name: "<gold>Overall"
+
+  # /jobs info in chat
+  info-header: "<prefix>{job} <gray>pays for:"
+  info-line: "<dark_gray>- <gray>{action} <white>{target}<gray>: <gold>{money} <aqua>{xp} XP"
+
+  # Boosters. {percent} {type} {job} {time} {player} {id} {scope}
+  booster-started: "<prefix><aqua>A +{percent}% {type} booster for {job} <aqua>is on for {time}!"
+  booster-personal: "<prefix><aqua>You got a +{percent}% {type} booster for {job} <aqua>for {time}!"
+  booster-given: "<prefix><green>Booster {id} started: +{percent}% {type} for {job} <green>({scope}), {time}."
+  booster-ended: "<prefix><gray>The +{percent}% {type} booster for {job} <gray>has ended."
+  booster-removed: "<prefix><green>Removed {count} booster(s)."
+  boosters-header: "<prefix><white>Boosters running now:"
+  boosters-line: "<dark_gray>- <aqua>+{percent}% {type} <gray>{job} <dark_gray>({time}, {scope}) <dark_gray>{id}"
+  boosters-none: "<prefix><gray>No boosters are running."
+  booster-types:
+    money: "money"
+    xp: "XP"
+    both: "money and XP"
+  scope-global: "everyone"
+  scope-personal: "{player}"
+  all-jobs: "all jobs"
+
+  # Admin
+  admin-joined: "<prefix><green>{player} joined {job}<green>."
+  admin-left: "<prefix><green>{player} left {job}<green>."
+  admin-level-set: "<prefix><green>{player}'s {job} <green>is now level {level}."
+  admin-prestige-set: "<prefix><green>{player}'s {job} <green>is now prestige {prestige}."
+  admin-xp-added: "<prefix><green>Gave {player} {amount} XP in {job}<green>."
+  admin-reset: "<prefix><green>Reset {what} for {player}."
+  admin-reset-all: "all jobs"
+  admin-offline-done: "<prefix><gray>{player} is offline; the change was saved to storage."
+  migrate-start: "<prefix><gray>Copying every player to {target}. This runs in the background."
+  migrate-done: "<prefix><green>Copied {count} players to {target}. Set storage.type to {target} and restart to use it."
+  migrate-same: "<prefix><red>Storage is already {target}."
+  migrate-failed: "<prefix><red>Copying failed: {error}"
+
+  # Action names shown in /jobs info and the menu.
+  actions:
+    break: "Break"
+    place: "Place"
+    kill: "Kill"
+    fish: "Catch"
+    craft: "Craft"
+    smelt: "Smelt"
+    enchant: "Enchant"
+    brew: "Brew with"
+    breed: "Breed"
+    tame: "Tame"
+    shear: "Shear"
+    harvest: "Harvest"
+    milk: "Milk"
+    eat: "Eat"
+    shop_sell: "Sell in the shop"
+    shop_buy: "Buy in the shop"
+    auction_sell: "Sell on the auction house"
+  any-target: "anything else"

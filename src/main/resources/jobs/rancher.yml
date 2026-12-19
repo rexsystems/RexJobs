@@ -1,0 +1,63 @@
+display-name: "<#e8c39e>🐄 Rancher"
+description:
+  - "<gray>Breed, tame, shear and milk animals."
+  - "<gray>Each animal can be milked once a minute."
+icon: lead
+order: 12
+
+actions:
+  breed:
+    cow: "0.6 4"
+    sheep: "0.6 4"
+    pig: "0.6 4"
+    chicken: "0.4 3"
+    rabbit: "0.6 4"
+    goat: "0.8 5"
+    mooshroom: "1 6"
+    horse: "1.5 8"
+    donkey: "1.5 8"
+    llama: "1.5 8"
+    camel: "2 10"
+    turtle: "2 10"
+    armadillo: "1.5 8"
+    "*": "0.5 3"
+  tame:
+    wolf: "3 15"
+    cat: "3 15"
+    horse: "3 15"
+    donkey: "2 10"
+    parrot: "3 15"
+    llama: "2 10"
+    "*": "2 10"
+  shear:
+    sheep: "0.3 2"
+    mooshroom: "0.5 3"
+    snow_golem: "0.2 1"
+  milk:
+    cow: "0.3 2"
+    mooshroom: "0.3 2"
+    goat: "0.3 2"
+
+rewards:
+  "10":
+    money: 500
+  "25":
+    money: 2000
+  "50":
+    money: 7500
+  "100":
+    money: 30000
+  every-5:
+    money: 100
+
+perks:
+  speed:
+    type: effect
+    name: "Speed I"
+    level: 20
+    effect: speed
+  regeneration:
+    type: effect
+    name: "Regeneration I"
+    level: 70
+    effect: regeneration

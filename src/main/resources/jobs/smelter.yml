@@ -1,0 +1,49 @@
+display-name: "<#ff7a3d>🔥 Smelter"
+description:
+  - "<gray>Smelt ores and cook food."
+  - "<gray>Pays when you take items out of a furnace."
+icon: blast_furnace
+order: 11
+
+actions:
+  smelt:
+    iron_ingot: "0.4 3"
+    gold_ingot: "0.6 4"
+    copper_ingot: "0.3 2"
+    netherite_scrap: "8 40"
+    quartz: "0.3 2"
+    glass: "0.05 0.4"
+    stone: "0.02 0.15"
+    smooth_stone: "0.03 0.2"
+    brick: "0.05 0.4"
+    nether_brick: "0.05 0.4"
+    terracotta: "0.05 0.4"
+    charcoal: "0.1 0.6"
+    cooked_beef: "0.15 1"
+    cooked_porkchop: "0.15 1"
+    cooked_chicken: "0.15 1"
+    cooked_mutton: "0.15 1"
+    cooked_rabbit: "0.15 1"
+    cooked_cod: "0.15 1"
+    cooked_salmon: "0.15 1"
+    baked_potato: "0.1 0.8"
+    dried_kelp: "0.02 0.1"
+
+rewards:
+  "10":
+    money: 500
+  "25":
+    money: 2000
+  "50":
+    money: 7500
+  "100":
+    money: 30000
+  every-5:
+    money: 100
+
+perks:
+  fire-resistance:
+    type: effect
+    name: "Fire Resistance"
+    level: 30
+    effect: fire_resistance

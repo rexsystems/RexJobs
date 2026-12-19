@@ -1,0 +1,69 @@
+display-name: "<#d9534f>🗡 Hunter"
+description:
+  - "<gray>Slay hostile mobs."
+  - "<gray>Bosses and raid mobs pay big."
+icon: iron_sword
+order: 5
+
+actions:
+  kill:
+    zombie: "0.8 4"
+    zombie_villager: "0.8 4"
+    husk: "0.9 4.5"
+    drowned: "1.0 5"
+    skeleton: "1.0 5"
+    stray: "1.0 5"
+    bogged: "1.2 6"
+    creeper: "1.2 6"
+    spider: "0.8 4"
+    cave_spider: "0.8 4"
+    enderman: "2 10"
+    witch: "2 10"
+    slime: "0.4 2"
+    magma_cube: "0.5 2.5"
+    phantom: "1.5 8"
+    silverfish: "0.2 1"
+    endermite: "0.5 2.5"
+    vex: "0.5 2.5"
+    pillager: "1.5 8"
+    vindicator: "3 15"
+    evoker: "6 30"
+    ravager: "10 50"
+    guardian: "2 10"
+    elder_guardian: "30 150"
+    blaze: "2 10"
+    ghast: "4 20"
+    wither_skeleton: "3 15"
+    zombified_piglin: "0.5 2.5"
+    piglin_brute: "4 20"
+    hoglin: "1.5 7"
+    zoglin: "1.5 7"
+    shulker: "2 10"
+    breeze: "3 15"
+    warden: "100 500"
+    wither: "150 600"
+    ender_dragon: "250 1000"
+
+rewards:
+  "10":
+    money: 500
+  "25":
+    money: 2000
+  "50":
+    money: 7500
+  "100":
+    money: 30000
+  every-5:
+    money: 100
+
+perks:
+  speed:
+    type: effect
+    name: "Speed I"
+    level: 20
+    effect: speed
+  strength:
+    type: effect
+    name: "Strength I"
+    level: 60
+    effect: strength

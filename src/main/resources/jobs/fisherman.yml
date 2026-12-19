@@ -1,0 +1,43 @@
+display-name: "<#4fa3d9>🎣 Fisherman"
+description:
+  - "<gray>Catch fish and treasure."
+  - "<gray>AFK fish farms earn nothing."
+icon: fishing_rod
+order: 6
+
+actions:
+  fish:
+    cod: "0.6 4"
+    salmon: "0.8 5"
+    tropical_fish: "1.5 8"
+    pufferfish: "1.5 8"
+    "*": "1 5"
+
+rewards:
+  "10":
+    money: 500
+  "25":
+    money: 2000
+  "50":
+    money: 7500
+  "100":
+    money: 30000
+  every-5:
+    money: 100
+
+perks:
+  water-breathing:
+    type: effect
+    name: "Water Breathing"
+    level: 20
+    effect: water_breathing
+  luck:
+    type: effect
+    name: "Luck"
+    level: 40
+    effect: luck
+  dolphins-grace:
+    type: effect
+    name: "Dolphin's Grace"
+    level: 70
+    effect: dolphins_grace

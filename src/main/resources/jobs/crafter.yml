@@ -1,0 +1,74 @@
+display-name: "<#c9a66b>🔨 Crafter"
+description:
+  - "<gray>Craft tools, armour and useful blocks."
+  - "<gray>Shift-click crafting counts every item."
+icon: crafting_table
+order: 8
+
+actions:
+  craft:
+    "*_pickaxe": "1 6"
+    "*_axe": "1 6"
+    "*_shovel": "0.5 3"
+    "*_hoe": "0.5 3"
+    "*_sword": "1 6"
+    "*_helmet": "1.5 8"
+    "*_chestplate": "2.5 12"
+    "*_leggings": "2 10"
+    "*_boots": "1.2 6"
+    wooden_pickaxe: "0.1 0.5"
+    wooden_axe: "0.1 0.5"
+    wooden_shovel: "0.1 0.5"
+    wooden_hoe: "0.1 0.5"
+    wooden_sword: "0.1 0.5"
+    "*_bed": "0.5 3"
+    bread: "0.3 2"
+    cake: "1 6"
+    pumpkin_pie: "0.5 3"
+    golden_apple: "3 15"
+    golden_carrot: "0.5 3"
+    crafting_table: "0.2 1"
+    chest: "0.3 2"
+    barrel: "0.3 2"
+    furnace: "0.3 2"
+    blast_furnace: "1 5"
+    smoker: "0.6 3"
+    bookshelf: "1 5"
+    anvil: "3 15"
+    enchanting_table: "5 25"
+    beacon: "25 100"
+    lantern: "0.2 1"
+    rail: "0.05 0.3"
+    powered_rail: "0.5 3"
+    piston: "0.6 3"
+    sticky_piston: "0.8 4"
+    observer: "0.6 3"
+    hopper: "1 5"
+    shield: "0.8 4"
+    bow: "0.8 4"
+    crossbow: "1 5"
+    arrow: "0.02 0.1"
+    spyglass: "1 5"
+    clock: "1 5"
+    compass: "1 5"
+    lead: "0.3 2"
+    item_frame: "0.3 2"
+
+rewards:
+  "10":
+    money: 500
+  "25":
+    money: 2000
+  "50":
+    money: 7500
+  "100":
+    money: 30000
+  every-5:
+    money: 100
+
+perks:
+  haste:
+    type: effect
+    name: "Haste I"
+    level: 30
+    effect: haste

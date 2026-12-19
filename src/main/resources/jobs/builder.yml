@@ -1,0 +1,52 @@
+display-name: "<#f0ad4e>🧱 Builder"
+description:
+  - "<gray>Place blocks and build."
+  - "<gray>Pays once a block stays put for a few seconds."
+icon: bricks
+order: 7
+
+actions:
+  place:
+    "*": "0.05 0.4"
+    "#stairs": "0.08 0.6"
+    "#slabs": "0.04 0.3"
+    "#planks": "0.06 0.5"
+    "#walls": "0.08 0.6"
+    "#terracotta": "0.08 0.6"
+    "#wool": "0.06 0.5"
+    stone_bricks: "0.08 0.6"
+    bricks: "0.10 0.8"
+    quartz_block: "0.15 1"
+    glass: "0.06 0.5"
+    # Cheap blocks that are easy to spam pay nothing.
+    dirt: "0 0"
+    cobblestone: "0.02 0.1"
+    netherrack: "0 0"
+    sand: "0.01 0.1"
+    gravel: "0.01 0.1"
+    scaffolding: "0 0"
+    torch: "0 0"
+
+rewards:
+  "10":
+    money: 500
+  "25":
+    money: 2000
+  "50":
+    money: 7500
+  "100":
+    money: 30000
+  every-5:
+    money: 100
+
+perks:
+  jump:
+    type: effect
+    name: "Jump Boost I"
+    level: 25
+    effect: jump_boost
+  haste:
+    type: effect
+    name: "Haste I"
+    level: 40
+    effect: haste

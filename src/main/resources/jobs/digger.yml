@@ -1,0 +1,54 @@
+display-name: "<#b5895a>⚒ Digger"
+description:
+  - "<gray>Shovel dirt, sand, gravel and clay."
+  - "<gray>Great for terraforming and builders' supplies."
+icon: iron_shovel
+order: 3
+
+actions:
+  break:
+    dirt: "0.08 0.8"
+    grass_block: "0.10 1"
+    coarse_dirt: "0.08 0.8"
+    rooted_dirt: "0.10 1"
+    podzol: "0.10 1"
+    mycelium: "0.12 1"
+    mud: "0.10 1"
+    "#sand": "0.10 1"
+    gravel: "0.12 1.2"
+    clay: "0.30 2"
+    soul_sand: "0.15 1.5"
+    soul_soil: "0.15 1.5"
+    snow_block: "0.06 0.6"
+    suspicious_sand: "1 5"
+    suspicious_gravel: "1 5"
+
+rewards:
+  "10":
+    money: 400
+  "25":
+    money: 1500
+  "50":
+    money: 6000
+  "100":
+    money: 25000
+  every-5:
+    money: 80
+
+perks:
+  sifter:
+    type: double-drops
+    name: "Sifter"
+    level: 10
+    chance: "min(30, level * 0.3)"
+  haste:
+    type: effect
+    name: "Haste I"
+    level: 20
+    effect: haste
+  haste-2:
+    type: effect
+    name: "Haste II"
+    level: 70
+    effect: haste
+    amplifier: 1

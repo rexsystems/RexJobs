@@ -1,0 +1,92 @@
+# A job file. The file name is the job id (lower case, letters, digits and dashes): /jobs join miner
+#
+# Targets can be:
+#   exact names      stone, diamond_ore, zombie
+#   vanilla tags     "#diamond_ores", "#logs"   (new block types from future versions join automatically)
+#   patterns         "*_ore", "oak_*"
+#   anything else    "*"
+# Exact names win over tags and patterns. Each target is "money xp" or {money: 1.5, xp: 6}.
+# Money is scaled by income-formula (higher levels earn more) and by boosters.
+
+display-name: "<#c0c0c0>⛏ Miner"
+description:
+  - "<gray>Dig into stone and ores."
+  - "<gray>Rare ores pay the most."
+icon: iron_pickaxe
+# Position in the menu and lists. Lower comes first.
+order: 1
+# Optional: a permission needed to join, and other jobs needed first.
+permission: ""
+requirements: {}
+# Optional per-job settings. Leave them out to use the ones in config.yml.
+# max-level: 100
+# xp-curve: "100 * level ^ 1.4 + 50"
+# income-formula: "base * (1 + (level - 1) * 0.02)"
+# disabled-worlds: [spawn]
+
+actions:
+  break:
+    stone: "0.10 1"
+    deepslate: "0.12 1.2"
+    "#base_stone_overworld": "0.08 0.8"
+    netherrack: "0.03 0.3"
+    blackstone: "0.08 0.8"
+    basalt: "0.06 0.6"
+    end_stone: "0.10 1"
+    "#coal_ores": "0.8 4"
+    "#copper_ores": "0.8 4"
+    "#iron_ores": "1.5 8"
+    "#redstone_ores": "1.5 7"
+    "#gold_ores": "2.5 12"
+    "#lapis_ores": "2.5 12"
+    "#diamond_ores": "10 45"
+    "#emerald_ores": "12 50"
+    nether_gold_ore: "1.2 6"
+    nether_quartz_ore: "1.0 5"
+    ancient_debris: "25 100"
+    amethyst_cluster: "1 5"
+    obsidian: "1 6"
+
+# Rewards for reaching a level. "every-N" repeats each N levels.
+# Commands run from the console and may use {player}, {job} and {level}.
+rewards:
+  "10":
+    money: 500
+    message: "<gray>Your pickaxe feels lighter. Haste unlocks at level 20."
+  "25":
+    money: 2000
+  "50":
+    money: 7500
+    commands: []
+  "100":
+    money: 30000
+    message: "<gold>You mastered mining. <gray>/jobs prestige miner starts over with a lasting bonus."
+  every-5:
+    money: 100
+
+# Perks switch on at a level while the job is active.
+#   effect:       a lasting potion effect (key from minecraft, like haste, night_vision, speed)
+#   double-drops: a chance in percent to double the drops of blocks this job pays for
+perks:
+  lucky-strike:
+    type: double-drops
+    name: "Lucky Strike"
+    level: 10
+    chance: "min(25, level * 0.25)"
+  haste:
+    type: effect
+    name: "Haste I"
+    level: 20
+    effect: haste
+    amplifier: 0
+  haste-2:
+    type: effect
+    name: "Haste II"
+    level: 60
+    effect: haste
+    amplifier: 1
+  night-vision:
+    type: effect
+    name: "Night Vision"
+    level: 40
+    effect: night_vision

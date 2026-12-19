@@ -1,0 +1,43 @@
+display-name: "<#a0703c>🪓 Woodcutter"
+description:
+  - "<gray>Fell trees of every kind."
+  - "<gray>Saplings you plant grow into paying trees."
+icon: iron_axe
+order: 2
+
+actions:
+  break:
+    "#logs": "0.25 2"
+    mangrove_roots: "0.05 0.4"
+    "#wart_blocks": "0.05 0.3"
+    shroomlight: "0.2 1"
+    "#leaves": "0.01 0.1"
+
+rewards:
+  "10":
+    money: 500
+  "25":
+    money: 2000
+  "50":
+    money: 7500
+  "100":
+    money: 30000
+  every-5:
+    money: 100
+
+perks:
+  timber-luck:
+    type: double-drops
+    name: "Timber Luck"
+    level: 10
+    chance: "min(30, level * 0.3)"
+  haste:
+    type: effect
+    name: "Haste I"
+    level: 25
+    effect: haste
+  speed:
+    type: effect
+    name: "Speed I"
+    level: 50
+    effect: speed

@@ -1,0 +1,40 @@
+display-name: "<#b06ee0>✨ Enchanter"
+description:
+  - "<gray>Enchant gear at the enchanting table."
+  - "<gray>Pay grows with each enchantment level."
+icon: enchanting_table
+order: 9
+# Needs some miner experience first, for the lapis. Requirements on jobs that don't exist are ignored.
+requirements:
+  miner: 5
+
+actions:
+  # Targets are enchantment keys. The pay is multiplied by the enchantment's level.
+  enchant:
+    "*": "2 10"
+    sharpness: "2.5 12"
+    efficiency: "2.5 12"
+    protection: "2.5 12"
+    fortune: "4 20"
+    looting: "4 20"
+    silk_touch: "5 25"
+    unbreaking: "2 10"
+
+rewards:
+  "10":
+    money: 500
+  "25":
+    money: 2000
+  "50":
+    money: 7500
+  "100":
+    money: 30000
+  every-5:
+    money: 100
+
+perks:
+  hero:
+    type: effect
+    name: "Village Hero (trade discounts)"
+    level: 40
+    effect: hero_of_the_village
