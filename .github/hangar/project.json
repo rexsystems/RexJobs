@@ -1,0 +1,26 @@
+{
+  "name": "RexJobs",
+  "repo": "rexsystems/RexJobs",
+  "description": "Jobs with levels, pay, boosters, perks, prestige and leaderboards",
+  "category": "economy",
+  "keywords": [
+    "jobs",
+    "economy",
+    "levels",
+    "money"
+  ],
+  "tags": [
+    "SUPPORTS_FOLIA"
+  ],
+  "files": [
+    {
+      "glob": "target/*.jar",
+      "platforms": [
+        "PAPER"
+      ]
+    }
+  ],
+  "min_versions": {
+    "PAPER": "1.21"
+  }
+}
